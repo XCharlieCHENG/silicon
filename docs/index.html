@@ -13,7 +13,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#ececec);--mute:light-dark(#5b5e66,#9a9ea6);--line:light-dark(#cfd1d5,#33363b);--acc:#ff4f00;--accs:light-dark(#ffe2d4,#4a2414);--dot:light-dark(#8a8e96,#6c7078)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
@@ -22,6 +22,9 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:500;margin:.2em 0
 h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:500;margin:0 0 .5em}
 p{max-width:70ch;margin:.5em 0}
 .kick{color:var(--mute);font-size:15px;margin:0}
+.top{display:flex;justify-content:flex-end;margin:0 0 10px}
+.citebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:22px;text-decoration:none;font-weight:500;background:var(--card)}
+.citebtn:hover,.citebtn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
 .lead{font-size:18px;max-width:62ch}
 .note{max-width:80ch;margin-top:14px}
 pre,.scroll{overflow-x:auto}
@@ -83,6 +86,7 @@ footer{color:var(--mute);font-size:14px}
 <body>
 <header class="band">
   <div class="wrap">
+    <p class="top"><a class="citebtn" href="#cite">How to cite</a></p>
     <p class="kick">Companion page to Xiang Cheng, Raveesh Mayya, and João Sedoc, <a href="https://arxiv.org/abs/2412.14461">To Err Is Human; To Annotate, SILICON? Reducing Measurement Error in LLM Annotation</a>, arXiv:2412.14461</p>
     <h1>SILICON model reference</h1>
     <p class="lead">How closely 33 large language models agree with human annotators on nine text annotation tasks, measured by Cohen's Kappa. No single model leads every task. A researcher can find the task closest to their own and compare the models on that task in the table below.</p>

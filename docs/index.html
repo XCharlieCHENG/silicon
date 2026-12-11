@@ -21,8 +21,8 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:500;margin:.2em 0 .25em;letter-spacing:-.01em}
 h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:500;margin:0 0 .5em}
 p{max-width:70ch;margin:.5em 0}
-.kick{color:var(--mute);font-size:15px;margin:0}
-.top{display:flex;justify-content:flex-end;margin:0 0 10px}
+.kick{color:var(--mute);font-size:clamp(17px,1.8vw,20px);line-height:1.4;margin:0}
+.top{margin:6px 0 14px}
 .citebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:22px;text-decoration:none;font-weight:500;background:var(--card)}
 .citebtn:hover,.citebtn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
 .lead{font-size:18px;max-width:62ch}
@@ -86,9 +86,9 @@ footer{color:var(--mute);font-size:14px}
 <body>
 <header class="band">
   <div class="wrap">
-    <p class="top"><a class="citebtn" href="#cite">How to cite</a></p>
     <p class="kick">Companion page to Xiang Cheng, Raveesh Mayya, and João Sedoc, <a href="https://arxiv.org/abs/2412.14461">To Err Is Human; To Annotate, SILICON? Reducing Measurement Error in LLM Annotation</a>, arXiv:2412.14461</p>
     <h1>SILICON model reference</h1>
+    <p class="top"><a class="citebtn" href="#cite">How to cite</a></p>
     <p class="lead">How closely 33 large language models agree with human annotators on nine text annotation tasks, measured by Cohen's Kappa. No single model leads every task. A researcher can find the task closest to their own and compare the models on that task in the table below.</p>
     <p class="note">Note: The paper is a work in progress. The scores reflect our most recent model runs and human labels. This version is dated 11 December 2026. Please cite the version date together with the paper.</p>
 

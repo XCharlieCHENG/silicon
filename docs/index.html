@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILICON model reference</title>
+<meta name="claude:search" content="A public leaderboard of how closely 33 large language models agree with human annotators on nine text annotation tasks from management research, measured by Cohen's Kappa. Readers match their own task to one of ours and sort, filter and compare models in a table, with a strip chart of every model's score per task. Companion page to the SILICON paper on arXiv.">
+<meta name="description" content="Cohen's Kappa between 33 large language models and human reference labels on nine annotation tasks. Companion page to arXiv:2412.14461.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#ececec);--mute:light-dark(#5b5e66,#9a9ea6);--line:light-dark(#cfd1d5,#33363b);--acc:#ff4f00;--accs:light-dark(#ffe2d4,#4a2414);--dot:light-dark(#8a8e96,#6c7078)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:500;margin:.2em 0 .25em;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:500;margin:0 0 .5em}
+p{max-width:70ch;margin:.5em 0}
+.kick{color:var(--mute);font-size:15px;margin:0}
+.lead{font-size:18px;max-width:62ch}
+.note{max-width:80ch;margin-top:14px}
+pre,.scroll{overflow-x:auto}
+.sm{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.strip{background:var(--card);border-radius:8px;padding:8px 18px 14px;margin-top:22px}
+.srow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;color:inherit;font:inherit;text-align:left;width:100%}
+.srow:hover .tn,.srow:focus-visible .tn{color:var(--acc)}
+.srow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tn{font-weight:500}
+.track{position:relative;height:26px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--line)}
+.dt{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--dot);opacity:.7}
+.dt.o{background:var(--card);border:2px solid var(--ink);opacity:1;width:12px;height:12px;margin:-6px 0 0 -6px;z-index:1}
+.dt.b{background:var(--acc);opacity:1;width:14px;height:14px;margin:-7px 0 0 -7px;z-index:2}
+.lab{font-size:14px}.lab .v{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:14px;font-size:13px;color:var(--mute);padding-top:6px}
+.ticks{position:relative;height:18px}.ticks span{position:absolute;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:50%}
+.grp{font-size:13px;color:var(--mute);margin:14px 0 2px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px;white-space:nowrap}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tasks td:first-child{min-width:11em}.tasks td:nth-child(3){min-width:18em}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:14px 0}
+.cg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cl{font-size:14px;color:var(--mute);margin-right:4px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,input:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=search]{min-height:44px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);width:14em}
+.kt th button{all:unset;cursor:pointer;display:block;width:100%}
+.kt th.num button{text-align:right}
+.kt th[aria-sort] button::after{content:" ↓";color:var(--acc)}
+.kt th[aria-sort=ascending] button::after{content:" ↑"}
+.kt th.tk{min-width:5.6em}
+.kt td.m{position:sticky;left:0;background:var(--card);min-width:12em;z-index:1}
+.kt td.m b{font-weight:500}
+.kt td.best{background:var(--accs);font-weight:700}
+.kt td.bo{box-shadow:inset 0 0 0 2px var(--ink)}
+.kt td.na{color:var(--mute)}
+.kt .gh th{font-size:13px;border-bottom:0;padding-bottom:0}
+.kt .gh th.p{border-top:2px solid var(--acc)}.kt .gh th.s{border-top:2px solid var(--line)}
+.tag{font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.tag.op{border-color:var(--ink)}
+.count{font-size:14px;color:var(--mute)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.45;margin:6px 0 4px;white-space:pre}
+.copy{min-height:44px}
+.cite{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+ul.notes{max-width:80ch;padding-left:1.2em}ul.notes li{margin:.45em 0}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:700px){.srow,.axis{grid-template-columns:minmax(0,1fr)}.axis .x,.axis .y{display:none}.srow{gap:4px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.grp{padding-inline-start:0}.tasks td:first-child,.tasks td:nth-child(3){min-width:0}.stack td .sm{display:inline;margin-left:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="kick">Companion page to Xiang Cheng, Raveesh Mayya, and João Sedoc, <a href="https://arxiv.org/abs/2412.14461">To Err Is Human; To Annotate, SILICON? Reducing Measurement Error in LLM Annotation</a>, arXiv:2412.14461</p>
+    <h1>SILICON model reference</h1>
+    <p class="lead">How closely 33 large language models agree with human annotators on nine text annotation tasks, measured by Cohen's Kappa. No single model leads every task. A researcher can find the task closest to their own and compare the models on that task in the table below.</p>
+    <p class="note">Note: The paper is a work in progress. The scores reflect our most recent model runs and human labels. This version is dated 11 December 2026. Please cite the version date together with the paper.</p>
+
+    <div class="strip" id="strip" aria-label="Kappa of every model on each task">
+      <div class="grp">Primary tasks, scored against labels from trained annotators</div>
+      <div id="sp"></div>
+      <div class="grp">Supplementary tasks, scored against the labels of the source studies</div>
+      <div id="ss"></div>
+      <div class="axis"><span class="x"></span><div class="ticks" id="ticks"></div><span class="y"></span></div>
+      <div class="legend"><span><i style="width:14px;height:14px;background:var(--acc)"></i>Best model</span><span><i style="width:12px;height:12px;border:2px solid var(--ink)"></i>Best open-weight model</span><span><i style="width:9px;height:9px;background:var(--dot)"></i>Other models</span><span>Select a task to sort the table by it.</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="tasks" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Find the task closest to yours</h2>
+    <p>The six primary tasks come from four research projects in which we develop the annotation guidelines together with trained annotators. For the three supplementary tasks, we reuse the data, guidelines and human labels of published studies.</p>
+    <p>On the primary tasks, the reference labels come from trained annotators who follow the guidelines of the paper, and the items scored include items that we add after the arXiv version. On the supplementary tasks, the reference label is the label of the source study.</p>
+    <div><table class="tasks stack">
+      <thead><tr><th>Task</th><th>Data</th><th>What is labeled</th><th>Label format</th><th class="num">Items scored</th></tr></thead>
+      <tbody>
+        <tr><td colspan="5" class="grp" data-l="">Primary tasks</td></tr>
+        <tr><td><b>Business Proposal Evaluation</b></td><td>Governance proposals of decentralized autonomous organizations (Obermeier and Mayya 2024)</td><td>One of six categories: organizational, business model, marketing, functionality, security, other</td><td>Single label, six classes</td><td class="num">300</td></tr><tr><td><b>Review Attribute Detection</b></td><td>Online product reviews (Liu, Lee and Srinivasan 2019)</td><td>Each product attribute the review mentions: price, performance feature, reliability and durability, conformance, aesthetics, perceived quality</td><td>Multi-label, six attributes</td><td class="num">467</td></tr><tr><td><b>Dialog Intent Classification</b></td><td>Utterances of customer-service dialogs (Bitext customer support dataset)</td><td>Each intent of the utterance: factual question, yes or no question, task command, invalid command, appreciation, complaint, comment, non-opinion statement, positive answer, negative answer</td><td>Multi-label, ten intents</td><td class="num">536</td></tr><tr><td><b>Dialog Breakdown Analysis</b></td><td>The same utterances</td><td>Whether the utterance leads to a breakdown of the conversation: not a breakdown, possible breakdown, breakdown</td><td>Single label, three classes</td><td class="num">541</td></tr><tr><td><b>Connectedness Presence</b></td><td>Online product descriptions (Cheng et al. 2024)</td><td>Whether the description conveys a sense of connectedness</td><td>Binary</td><td class="num">360</td></tr><tr><td><b>Connectedness Classification</b></td><td>The same descriptions</td><td>Each kind of connectedness: emotional appeal, storytelling, relatable scenarios, empathy, cultural or community connection</td><td>Multi-label, five kinds</td><td class="num">352</td></tr>
+        <tr><td colspan="5" class="grp" data-l="">Supplementary tasks</td></tr>
+        <tr><td><b>Language Toxicity Detection</b></td><td>Posts on Gab (Saha et al. 2023)</td><td>Fear speech, hate speech, both, or normal</td><td>Multi-label, two kinds of toxic speech</td><td class="num">160</td></tr><tr><td><b>Criticism Stance Detection</b></td><td>Tweets about retracted scientific papers (Peng, Romero and Horvat 2022)</td><td>Whether the tweet criticizes the paper</td><td>Binary</td><td class="num">200</td></tr><tr><td><b>Sentiment Analysis</b></td><td>Yelp reviews (Sen et al. 2020)</td><td>Positive, negative, or confused</td><td>Single label, three classes</td><td class="num">120</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="table">
+  <div class="wrap">
+    <h2>Agreement of each model with the human reference labels</h2>
+    <p>Each cell is Cohen's Kappa between a model's labels and the reference labels of one task. Select a column head to sort by it. The shaded cell in each column is the best model, and the outlined cell is the best open-weight model; models that tie at three decimals share the mark.</p>
+    <div class="controls">
+      <div class="cg"><span class="cl">Weights</span><button class="chip on" data-w="">All</button><button class="chip" data-w="open">Open</button><button class="chip" data-w="closed">Closed</button></div>
+      <div class="cg"><span class="cl">Provider</span><button class="chip on" data-p="">All</button><button class="chip" data-p="Alibaba">Alibaba</button><button class="chip" data-p="Anthropic">Anthropic</button><button class="chip" data-p="DeepSeek">DeepSeek</button><button class="chip" data-p="Google">Google</button><button class="chip" data-p="Meta">Meta</button><button class="chip" data-p="OpenAI">OpenAI</button></div>
+      <div class="cg"><label class="cl" for="q">Search</label><input id="q" type="search" placeholder="Model name" autocomplete="off"></div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="scroll"><table class="kt" id="kt"><thead id="kh"></thead><tbody id="kb"></tbody></table></div>
+    <ul class="notes">
+      <li>On the multi-label tasks (Review Attribute Detection, Dialog Intent Classification, Connectedness Classification and Language Toxicity Detection), we weight Kappa by MASI, which gives partial credit when a model's label set overlaps the reference set.</li>
+      <li>We average a model's Kappa over the nine tasks to obtain its mean.</li>
+      <li>A model that we run at two reasoning settings has one row per setting. The line under each name is the identifier of the model version we query.</li>
+      <li>The prompts are in the online appendix of the paper.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="cite" style="background:var(--card)">
+  <div class="wrap">
+    <h2>How to cite</h2>
+    <p>If these results inform your choice of model, please cite the paper, and cite this page with the version date you consulted.</p>
+    <div class="cite">
+      <div><p><b>The paper</b></p><pre id="b1">@misc{cheng_silicon,
+  title         = {To Err Is Human; To Annotate, {SILICON}? Reducing Measurement Error in {LLM} Annotation},
+  author        = {Cheng, Xiang and Mayya, Raveesh and Sedoc, Jo{\~a}o},
+  year          = {2025},
+  eprint        = {2412.14461},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2412.14461}
+}</pre><button class="chip copy" data-c="b1">Copy BibTeX</button></div>
+      <div><p><b>This page</b></p><p>Cheng, X., Mayya, R., and Sedoc, J. SILICON model reference, version of 11 December 2026. https://charliecheng.cc/silicon/ Companion page to arXiv:2412.14461.</p><pre id="b2">@misc{silicon_model_reference,
+  title  = {{SILICON} Model Reference},
+  author = {Cheng, Xiang and Mayya, Raveesh and Sedoc, Jo{\~a}o},
+  year   = {2026},
+  note   = {Version of 11 December 2026. Companion page to arXiv:2412.14461},
+  url    = {https://charliecheng.cc/silicon/}
+}</pre><button class="chip copy" data-c="b2">Copy BibTeX</button></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Version of 11 December 2026. Scores are computed with the code of the paper and may change as the revision proceeds.</div></footer>
+
+<script id="data" type="application/json">{"tasks":[{"name":"Business Proposal Evaluation","short":"Proposal","primary":true},{"name":"Review Attribute Detection","short":"Review","primary":true},{"name":"Dialog Intent Classification","short":"Intent","primary":true},{"name":"Dialog Breakdown Analysis","short":"Breakdown","primary":true},{"name":"Connectedness Presence","short":"Presence","primary":true},{"name":"Connectedness Classification","short":"Conn. class","primary":true},{"name":"Language Toxicity Detection","short":"Toxicity","primary":false},{"name":"Criticism Stance Detection","short":"Criticism","primary":false},{"name":"Sentiment Analysis","short":"Sentiment","primary":false}],"models":[{"name":"GPT-4o","id":"gpt-4o-2024-08-06","provider":"OpenAI","open":false,"k":[0.671,0.414,0.375,0.672,0.629,0.426,0.471,0.54,0.918],"mean":0.568,"best":[false,false,false,false,false,false,false,false,true],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-4.1","id":"gpt-4.1-2025-04-14","provider":"OpenAI","open":false,"k":[0.745,0.393,0.453,0.785,0.668,0.45,0.516,0.47,0.918],"mean":0.6,"best":[false,false,false,false,false,false,true,false,true],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-5.6 Luna","id":"gpt-5.6-luna","provider":"OpenAI","open":false,"k":[0.741,0.46,0.431,0.83,0.663,0.402,0.457,0.44,0.903],"mean":0.592,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-5.6 Luna (No Reasoning)","id":"gpt-5.6-luna","provider":"OpenAI","open":false,"k":[0.739,0.297,0.414,0.834,0.686,0.404,0.414,0.47,0.903],"mean":0.573,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-4o mini","id":"gpt-4o-mini-2024-07-18","provider":"OpenAI","open":false,"k":[0.688,0.303,0.273,0.292,0.342,0.264,0.434,0.47,0.888],"mean":0.439,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-5.6 Terra","id":"gpt-5.6-terra","provider":"OpenAI","open":false,"k":[0.755,0.432,0.522,0.871,0.691,0.465,0.435,0.46,0.918],"mean":0.617,"best":[false,false,false,false,false,false,false,false,true],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-5.6 Terra (No Reasoning)","id":"gpt-5.6-terra","provider":"OpenAI","open":false,"k":[0.746,0.29,0.517,0.884,0.716,0.506,0.49,0.54,0.918],"mean":0.623,"best":[false,false,false,false,false,false,false,false,true],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-5.6 Sol","id":"gpt-5.6-sol","provider":"OpenAI","open":false,"k":[0.762,0.492,0.483,0.877,0.656,0.45,0.481,0.57,0.9],"mean":0.63,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-5.6 Sol (No Reasoning)","id":"gpt-5.6-sol","provider":"OpenAI","open":false,"k":[0.763,0.445,0.467,0.902,0.648,0.447,0.438,0.55,0.9],"mean":0.618,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6 Astra","id":"gpt-6-astra","provider":"OpenAI","open":false,"k":[0.764,0.522,0.5,0.87,0.734,0.53,0.43,0.75,0.9],"mean":0.667,"best":[false,false,false,false,false,false,false,true,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6 Sol","id":"gpt-6-sol","provider":"OpenAI","open":false,"k":[0.787,0.527,0.508,0.88,0.69,0.486,0.454,0.48,0.9],"mean":0.635,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6 Sol (No Reasoning)","id":"gpt-6-sol","provider":"OpenAI","open":false,"k":[0.784,0.472,0.511,0.899,0.694,0.454,0.459,0.51,0.9],"mean":0.631,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6 Luna","id":"gpt-6-luna","provider":"OpenAI","open":false,"k":[0.752,0.5,0.461,0.855,0.662,0.44,0.491,0.53,0.9],"mean":0.621,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6 Luna (No Reasoning)","id":"gpt-6-luna","provider":"OpenAI","open":false,"k":[0.724,0.34,0.417,0.862,0.718,0.452,0.475,0.53,0.901],"mean":0.602,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6.1 Sol","id":"gpt-6.1-sol","provider":"OpenAI","open":false,"k":[0.764,0.528,0.509,0.883,0.744,0.525,0.465,0.68,0.9],"mean":0.666,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6.1 Terra","id":"gpt-6.1-terra","provider":"OpenAI","open":false,"k":[0.766,0.532,0.429,0.886,0.67,0.454,0.399,0.57,0.9],"mean":0.623,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6.1 Terra (No Reasoning)","id":"gpt-6.1-terra","provider":"OpenAI","open":false,"k":[0.774,0.524,0.44,0.883,0.666,0.452,0.429,0.59,0.9],"mean":0.629,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6.2 Sol","id":"gpt-6.2-sol","provider":"OpenAI","open":false,"k":[0.773,0.498,0.556,0.918,0.684,0.505,0.469,0.53,0.918],"mean":0.65,"best":[false,false,false,true,false,false,false,false,true],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-6.2 Astra","id":"gpt-6.2-astra","provider":"OpenAI","open":false,"k":[0.774,0.515,0.546,0.909,0.764,0.534,0.464,0.56,0.9],"mean":0.663,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"GPT-OSS 120B","id":"gpt-oss-120b","provider":"OpenAI","open":true,"k":[0.68,0.431,0.319,0.739,0.675,0.426,0.389,0.52,0.9],"mean":0.564,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,true,true]},{"name":"Gemini 2.5 Pro","id":"gemini-2.5-pro","provider":"Google","open":false,"k":[0.689,0.274,0.529,0.829,0.68,0.461,0.417,0.68,0.903],"mean":0.607,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemini 2.5 Flash","id":"gemini-2.5-flash","provider":"Google","open":false,"k":[0.683,0.328,0.489,0.527,0.743,0.462,0.342,0.66,0.9],"mean":0.57,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemini 3.1 Pro","id":"gemini-3.1-pro-preview","provider":"Google","open":false,"k":[0.76,0.521,0.533,0.906,0.68,0.494,0.455,0.48,0.9],"mean":0.637,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemini 3.8 Flash","id":"gemini-3.8-flash","provider":"Google","open":false,"k":[0.73,0.53,0.621,0.903,0.722,0.526,0.435,0.52,0.9],"mean":0.654,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemini 4 Argon","id":"gemini-4-argon","provider":"Google","open":false,"k":[0.781,0.505,0.628,0.874,0.657,0.49,0.454,0.51,0.904],"mean":0.645,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemini 4 Carbon","id":"gemini-4-carbon","provider":"Google","open":false,"k":[0.8,0.541,0.674,0.912,0.615,0.478,0.409,0.51,0.918],"mean":0.651,"best":[true,false,false,false,false,false,false,false,true],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemini 4 Hydrogen","id":"gemini-4-hydrogen","provider":"Google","open":false,"k":[0.748,0.565,0.707,0.909,0.583,0.467,0.414,0.5,0.9],"mean":0.644,"best":[false,true,true,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemini 4 Neon","id":"gemini-4-neon","provider":"Google","open":false,"k":[0.797,0.552,0.67,0.918,0.617,0.489,0.406,0.51,0.902],"mean":0.651,"best":[false,false,false,true,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Gemma 4 31B","id":"gemma-4-31b-it","provider":"Google","open":true,"k":[0.733,0.413,0.6,0.884,0.713,0.509,0.453,0.47,0.9],"mean":0.631,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,true,true,true,false,true]},{"name":"Claude Sonnet 5","id":"claude-sonnet-5","provider":"Anthropic","open":false,"k":[0.694,0.335,0.406,0.856,0.697,0.464,0.427,0.61,0.874],"mean":0.596,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Claude Sonnet 5 (Thinking)","id":"claude-sonnet-5","provider":"Anthropic","open":false,"k":[0.727,0.351,0.382,0.862,0.682,0.453,0.418,0.62,0.904],"mean":0.6,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Claude Sonnet 4.6","id":"claude-sonnet-4-6","provider":"Anthropic","open":false,"k":[0.735,0.306,0.544,0.825,0.593,0.414,0.397,0.5,0.775],"mean":0.565,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Claude Sonnet 5.5","id":"claude-sonnet-5-5","provider":"Anthropic","open":false,"k":[0.761,0.397,0.548,0.89,0.647,0.492,0.445,0.52,0.901],"mean":0.622,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Claude Haiku 5.5","id":"claude-haiku-5-5","provider":"Anthropic","open":false,"k":[0.588,0.29,0.421,0.875,0.609,0.427,0.487,0.53,0.904],"mean":0.57,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Claude Opus 5.5","id":"claude-opus-5-5","provider":"Anthropic","open":false,"k":[0.746,0.468,0.633,0.912,0.787,0.56,0.515,0.5,0.918],"mean":0.671,"best":[false,false,false,false,true,true,false,false,true],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"Claude Fable 5.2","id":"claude-fable-5-2","provider":"Anthropic","open":false,"k":[0.782,0.526,0.616,0.915,0.786,0.547,0.386,0.53,0.902],"mean":0.666,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,false]},{"name":"LLaMA 3.3 70B","id":"meta-llama/Llama-3.3-70B-Instruct","provider":"Meta","open":true,"k":[0.694,0.19,0.291,0.56,0.678,0.422,0.366,0.5,0.9],"mean":0.511,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,true]},{"name":"DeepSeek-V4.1-Flash","id":"deepseek-flash","provider":"DeepSeek","open":true,"k":[0.744,0.501,0.599,0.877,0.617,0.43,0.451,0.48,0.9],"mean":0.622,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,true]},{"name":"DeepSeek-V4-Pro","id":"deepseek-v4-pro","provider":"DeepSeek","open":true,"k":[0.762,0.51,0.644,0.896,0.637,0.484,0.428,0.47,0.888],"mean":0.635,"best":[false,false,false,false,false,false,false,false,false],"bopen":[true,true,true,true,false,false,false,false,false]},{"name":"Qwen3.8 27B","id":"qwen3.8:27b-mxfp8","provider":"Alibaba","open":true,"k":[0.75,0.447,0.575,0.887,0.584,0.444,0.401,0.49,0.9],"mean":0.609,"best":[false,false,false,false,false,false,false,false,false],"bopen":[false,false,false,false,false,false,false,false,true]}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const T = D.tasks, M = D.models;
+const e = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const f3 = v => v == null ? '–' : v.toFixed(3);
+const lo = Math.min(0, Math.floor(Math.min(...M.flatMap(m => m.k.filter(v => v != null))) * 10) / 10);
+const pos = v => ((v - lo) / (1 - lo) * 100).toFixed(2) + '%';
+const state = {w: '', p: '', q: '', key: 'mean', dir: -1};
+
+const stripRow = i => {
+  const t = T[i];
+  const dots = M.map(m => m.k[i] == null ? '' :
+    `<span class="dt${m.best[i] ? ' b' : m.bopen[i] ? ' o' : ''}" style="left:${pos(m.k[i])}" title="${e(m.name)}: ${f3(m.k[i])}"></span>`).join('');
+  const bs = M.filter(m => m.best[i]), os = M.filter(m => m.bopen[i]);
+  const who = a => a.length === 1 ? e(a[0].name) : a.length === 2 ? `${e(a[0].name)} and ${e(a[1].name)}, tied` : `${a.length} models, tied`;
+  const openLine = os.length && !os.every(m => m.best[i]) ? `<span class="sm">Open-weight: ${who(os)} ${f3(os[0].k[i])}</span>` : '';
+  return `<button class="srow" data-i="${i}"><span class="tn">${e(t.name)}</span><span class="track">${dots}</span>` +
+    `<span class="lab" title="${e(bs.map(m => m.name).join(', '))}">${who(bs)} <span class="v">${f3(bs[0].k[i])}</span>${openLine}</span></button>`;
+};
+document.getElementById('sp').innerHTML = T.map((t, i) => t.primary ? stripRow(i) : '').join('');
+document.getElementById('ss').innerHTML = T.map((t, i) => t.primary ? '' : stripRow(i)).join('');
+const ticks = [];
+for (let v = lo; v <= 1.0001; v += 0.2) ticks.push(`<span style="left:${pos(v)}">${Math.abs(v) < 1e-9 ? '0' : v.toFixed(1)}</span>`);
+document.getElementById('ticks').innerHTML = ticks.join('');
+
+const nP = T.filter(t => t.primary).length;
+const head = () => {
+  const sortAttr = k => state.key === k ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : '';
+  const th = (k, label, cls, title) => `<th class="${cls}"${sortAttr(k)}${title ? ` title="${e(title)}"` : ''}><button data-k="${k}">${label}</button></th>`;
+  document.getElementById('kh').innerHTML =
+    `<tr class="gh"><th colspan="3"></th><th colspan="${nP}" class="p">Primary tasks</th><th colspan="${T.length - nP}" class="s">Supplementary tasks</th><th></th></tr><tr>` +
+    th('name', 'Model', '') + th('provider', 'Provider', '') + th('open', 'Weights', '') +
+    T.map((t, i) => th(i, e(t.short), 'num tk', t.name)).join('') + th('mean', 'Mean', 'num') + '</tr>';
+};
+const val = (m, k) => k === 'name' ? m.name.toLowerCase() : k === 'provider' ? m.provider : k === 'open' ? (m.open ? 0 : 1) : k === 'mean' ? m.mean : m.k[k];
+const body = () => {
+  const q = state.q.trim().toLowerCase();
+  const rows = M.filter(m => (!state.w || (state.w === 'open') === m.open) && (!state.p || m.provider === state.p) &&
+    (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    const x = val(a, state.key), y = val(b, state.key);
+    if (x == null) return 1; if (y == null) return -1;
+    return (x < y ? -1 : x > y ? 1 : 0) * state.dir;
+  });
+  document.getElementById('kb').innerHTML = rows.map(m =>
+    `<tr><td class="m"><b>${e(m.name)}</b><span class="sm">${e(m.id)}</span></td><td>${e(m.provider)}</td>` +
+    `<td><span class="tag${m.open ? ' op' : ''}">${m.open ? 'Open' : 'Closed'}</span></td>` +
+    m.k.map((v, i) => `<td class="num${v == null ? ' na' : ''}${m.best[i] ? ' best' : ''}${m.bopen[i] ? ' bo' : ''}">${f3(v)}</td>`).join('') +
+    `<td class="num">${f3(m.mean)}</td></tr>`).join('');
+  document.getElementById('count').textContent = `${rows.length} of ${M.length} rows shown`;
+};
+const draw = () => { head(); body(); };
+draw();
+
+document.getElementById('kh').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const k = /^\d+$/.test(b.dataset.k) ? +b.dataset.k : b.dataset.k;
+  if (state.key === k) state.dir = -state.dir; else { state.key = k; state.dir = (k === 'name' || k === 'provider' || k === 'open') ? 1 : -1; }
+  draw();
+});
+const chipGroup = (attr, field) => document.querySelectorAll(`[data-${attr}]`).forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll(`[data-${attr}]`).forEach(x => x.classList.toggle('on', x === c));
+  state[field] = c.dataset[attr]; body();
+}));
+chipGroup('w', 'w'); chipGroup('p', 'p');
+document.getElementById('q').addEventListener('input', ev => { state.q = ev.target.value; body(); });
+document.getElementById('strip').addEventListener('click', ev => {
+  const r = ev.target.closest('.srow'); if (!r) return;
+  state.key = +r.dataset.i; state.dir = -1; draw();
+  document.getElementById('table').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const text = document.getElementById(b.dataset.c).textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.c)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press Ctrl+C or Cmd+C'; }
+  setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 2500);
+}));
+}
+</script>
+</body>
+</html>
